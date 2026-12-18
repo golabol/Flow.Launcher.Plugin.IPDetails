@@ -40,6 +40,13 @@ public class IpApiResponse
     [JsonPropertyName("abuse")] public AbuseInfo Abuse { get; set; }
     [JsonPropertyName("asn")] public AsnInfo Asn { get; set; }
     [JsonPropertyName("location")] public LocationInfo Location { get; set; }
+
+    // New properties
+    [JsonPropertyName("hostname")] public string Hostname { get; set; }
+    [JsonPropertyName("is_anycast")] public bool IsAnycast { get; set; }
+
+    [JsonPropertyName("is_bogon")] public bool IsBogon { get; set; }
+    [JsonPropertyName("is_mobile")] public bool IsMobile { get; set; }
 }
 
 // --- NEW Class: VpnInfo ---
@@ -133,6 +140,7 @@ public class LocationInfo
     [JsonPropertyName("local_time")] public string LocalTime { get; set; }
     [JsonPropertyName("local_time_unix")] public long LocalTimeUnix { get; set; }
     [JsonPropertyName("is_dst")] public bool IsDst { get; set; }
-    [JsonPropertyName("accuracy")] public int? Accuracy { get; set; } // Made nullable
+    [JsonPropertyName("accuracy")] public JsonElement Accuracy { get; set; }
+    [JsonPropertyName("utcoffset")] public string UtcOffset { get; set; }
     // [JsonPropertyName("other")] public List<string> Other { get; set; } // Optional
 }
