@@ -44,9 +44,6 @@ public class IpApiResponse
     // New properties
     [JsonPropertyName("hostname")] public string Hostname { get; set; }
     [JsonPropertyName("is_anycast")] public bool IsAnycast { get; set; }
-
-    [JsonPropertyName("is_bogon")] public bool IsBogon { get; set; }
-    [JsonPropertyName("is_mobile")] public bool IsMobile { get; set; }
 }
 
 // --- NEW Class: VpnInfo ---
