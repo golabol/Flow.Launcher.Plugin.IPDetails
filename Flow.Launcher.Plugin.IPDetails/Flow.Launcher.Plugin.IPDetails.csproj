@@ -1,32 +1,41 @@
+
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net7.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>Flow.Launcher.Plugin.IPDetails</AssemblyName>
     <PackageId>Flow.Launcher.Plugin.IPDetails</PackageId>
     <Authors>ibnuh</Authors>
+
     <PackageProjectUrl>https://github.com/ibnuh/Flow.Launcher.Plugin.IPDetails</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ibnuh/Flow.Launcher.Plugin.IPDetails</RepositoryUrl>
-    <PackageTags>flow-launcher flow-plugin</PackageTags>
+    <PackageTags>flow-launcher flow-plugin ip ip-details</PackageTags>
+
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
     <UseWpf>true</UseWpf>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
+    <Optimize>true</Optimize>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Flow.Launcher.Plugin" Version="4.1.0" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="plugin.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Flow.Launcher.Plugin" Version="4.1.0" />
   </ItemGroup>
 
   <ItemGroup>
