@@ -580,8 +580,12 @@ namespace Flow.Launcher.Plugin.IPDetails
             }
             catch (JsonException jsonEx)
             {
-                 // Optionally log responseString here (beware of sensitive data if API key included)
-                 throw new Exception($"Failed to parse API response. Please check logs. (URL: {url})", jsonEx); // Re-throw with more context
+                throw new Exception(
+                    $"Failed to parse API response. " +
+                    $"Path: {jsonEx.Path}, " +
+                    $"Line: {jsonEx.LineNumber}, " +
+                    $"Position: {jsonEx.BytePositionInLine}.",
+                    jsonEx);
             }
         }
         
